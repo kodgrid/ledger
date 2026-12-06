@@ -35,10 +35,15 @@
   var menu = document.querySelector('.menu');
   var nav = document.getElementById('primary-nav');
   if (menu && nav) {
-    menu.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
+    var setNav = function (open) {
+      nav.classList.toggle('is-open', open);
       menu.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    menu.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 760) setNav(false); });
   }
 
   /* year */
