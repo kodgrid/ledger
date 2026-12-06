@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Daniel Voss</title>
+<meta name="description" content="Start a conversation about a system that needs work. Replies within two working days.">
+<meta property="og:title" content="Contact — Daniel Voss">
+<meta property="og:description" content="Start a conversation about a system that needs work. Replies within two working days.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="index.html"><b>Daniel Voss</b><span>Product engineer</span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    <div class="tools">
+      <button class="toggle" data-theme-toggle aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+      <button class="menu" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Contact</p>
+    <h1 style="margin-top:16px">Start a conversation</h1>
+    <p class="lead">Name the system, the symptom and the deadline. If I am not the right person I will say so and point you at someone who is.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap contact">
+    <div>
+      <div class="form-ok" data-ok role="status">Thanks &mdash; your message is on its way. I answer within two working days.</div>
+      <form data-form novalidate>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required><span class="err">Please tell me your name.</span></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Please use a valid email address.</span></div>
+        <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="kind">What is this about</label>
+          <select id="kind" name="kind">
+            <option>Backend or platform work</option>
+            <option>Data model or performance review</option>
+            <option>Design system or frontend architecture</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="msg">The problem</label><textarea id="msg" name="msg" required placeholder="What it does today, what it has to do next, and when."></textarea><span class="err">A sentence or two is enough to start.</span></div>
+        <button class="btn btn--solid" type="submit">Send message <span aria-hidden="true">&rarr;</span></button>
+        <p class="form-note">This demo form validates and confirms in the browser. Connect it to your own endpoint in <code>assets/js/main.js</code>.</p>
+      </form>
+    </div>
+    <aside class="contact__side">
+      <dl>
+        <div class="row"><dt>Email</dt><dd>hello@danielvoss.dev</dd></div>
+        <div class="row"><dt>Location</dt><dd>Rotterdam, NL</dd></div>
+        <div class="row"><dt>Time zone</dt><dd>CET / UTC+1</dd></div>
+        <div class="row"><dt>Availability</dt><dd>From February 2026</dd></div>
+        <div class="row"><dt>Engagement</dt><dd>3 &ndash; 6 months</dd></div>
+        <div class="row"><dt>Reply time</dt><dd>Two working days</dd></div>
+      </dl>
+      <p class="label" style="margin-top:28px">Elsewhere</p>
+      <p style="margin-top:10px;font-family:var(--mono);font-size:.82rem;line-height:2"><a href="#" style="text-decoration:none">GitHub</a><br><a href="#" style="text-decoration:none">LinkedIn</a><br><a href="cv.pdf" style="text-decoration:none">CV (PDF)</a></p>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>&copy; <span data-year>2026</span> Daniel Voss &middot; Rotterdam, NL</span>
+    <span><a href="mailto:hello@danielvoss.dev">hello@danielvoss.dev</a> &middot; <a href="cv.pdf">CV (PDF)</a> &middot; <a href="#">GitHub</a></span>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

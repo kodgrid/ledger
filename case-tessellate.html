@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tessellate — Tessellate case study</title>
+<meta name="description" content="One source of design tokens for 214 components across three products.">
+<meta property="og:title" content="Tessellate — Tessellate case study">
+<meta property="og:description" content="One source of design tokens for 214 components across three products.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="index.html"><b>Daniel Voss</b><span>Product engineer</span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary"><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="tools">
+      <button class="toggle" data-theme-toggle aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+      <button class="menu" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-head">
+  <div class="wrap">
+    <p class="label">Tessellate &middot; 2024</p>
+    <h1 style="margin-top:16px">Tessellate</h1>
+    <p class="lead">Three product teams had three sets of colours, three spacing scales and no way to ship a theme. I built the pipeline that made one set of tokens real.</p>
+    <div class="meta">
+      <div><span>Client</span><b>Tessellate</b></div>
+      <div><span>Role</span><b>Frontend architect</b></div>
+      <div><span>Year</span><b>2024</b></div>
+      <div><span>Stack</span><b>React, TypeScript</b></div>
+    </div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <div class="case-sec">
+      <h2>Challenge</h2>
+      <div class="body"><p>Tessellate had grown from one product into three, each with its own component library forked from the first. A colour change meant three pull requests and a week of visual QA. Marketing asked for a dark theme and the honest answer was that it would take a quarter.</p><p>The teams were not careless. They had no shared definition of what a colour was, so every product invented one.</p></div>
+    </div>
+    <div class="case-sec">
+      <h2>Approach</h2>
+      <div class="body"><p>I put the tokens in one JSON source with three tiers: primitives, semantic aliases, and component tokens. Style Dictionary generates CSS variables, TypeScript types and the Figma variables file from the same source, so a designer changing a value and an engineer changing a value produce the same diff.</p><p>Then the migration. I wrote a codemod that rewrote hardcoded values to semantic tokens, ran it product by product behind a feature flag, and made the visual diff part of CI so a token change that altered a screenshot failed the build instead of reaching a customer.</p><p>The dark theme was the proof: once tokens were semantic, it was 40 lines of variable overrides rather than a rewrite.</p></div>
+    </div>
+    <div class="case-sec">
+      <h2>Result</h2>
+      <div class="body"><p>All 214 components now come from one source. Build time for the shared library fell from 5 minutes 40 to 38 seconds after the token build moved out of the webpack pipeline, and the three products ship the same theme in the same release.</p><p>A colour change is now one pull request reviewed by one designer. The dark theme shipped in nine days.</p></div>
+    </div>
+    <div class="metrics">
+      <div><b>214</b><span>components migrated</span></div><div><b>38s</b><span>build time, from 5m40s</span></div><div><b>3</b><span>products on one system</span></div>
+    </div>
+    <div class="pull">
+      <blockquote>&ldquo;We stopped arguing about hex values in review and started arguing about the product, which is the correct thing to argue about.&rdquo;</blockquote>
+      <cite>Tomas Lind, VP Product, Tessellate</cite>
+    </div>
+    <p class="label" style="margin-top:40px">Stack</p>
+    <p style="margin-top:10px;color:var(--muted);font-size:.95rem;max-width:62ch">React 18, TypeScript, Style Dictionary, Storybook with Chromatic for visual diffs, GitHub Actions, pnpm workspaces.</p>
+    <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Style Dictionary</span><span class="tag">Storybook</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <a class="next" href="case-harbor.html">
+      <div><p class="label">Next case</p><h2 style="margin-top:10px">Harbor &mdash; Harbor Logistics</h2></div>
+      <span class="btn btn--ghost">Read it <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>&copy; <span data-year>2026</span> Daniel Voss &middot; Rotterdam, NL</span>
+    <span><a href="mailto:hello@danielvoss.dev">hello@danielvoss.dev</a> &middot; <a href="cv.pdf">CV (PDF)</a> &middot; <a href="#">GitHub</a></span>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

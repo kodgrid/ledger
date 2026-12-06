@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge — Ridge Pay case study</title>
+<meta name="description" content="Settlement reconciliation for a payments platform handling 4.2M rows a day.">
+<meta property="og:title" content="Ridge — Ridge Pay case study">
+<meta property="og:description" content="Settlement reconciliation for a payments platform handling 4.2M rows a day.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="index.html"><b>Daniel Voss</b><span>Product engineer</span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary"><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="tools">
+      <button class="toggle" data-theme-toggle aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+      <button class="menu" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-head">
+  <div class="wrap">
+    <p class="label">Ridge Pay &middot; 2025</p>
+    <h1 style="margin-top:16px">Ridge</h1>
+    <p class="lead">A reconciliation engine that had quietly become the reason finance closed the month late. I rebuilt it around an append-only ledger and made every settlement provable.</p>
+    <div class="meta">
+      <div><span>Client</span><b>Ridge Pay</b></div>
+      <div><span>Role</span><b>Lead engineer</b></div>
+      <div><span>Year</span><b>2025</b></div>
+      <div><span>Stack</span><b>TypeScript, Postgres</b></div>
+    </div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <div class="case-sec">
+      <h2>Challenge</h2>
+      <div class="body"><p>Ridge Pay moved money for 1,900 merchants. Every night a job matched processor reports against its own ledger, and every morning a finance analyst reconciled whatever the job got wrong. By the time I joined, that job took eleven seconds per merchant, retried blindly on failure, and had no way to explain a mismatch beyond a log line.</p><p>The real problem was not speed. It was that nobody could answer the only question that mattered: why does this settlement not balance? Without that, every fix was a guess and every guess made the next month harder.</p></div>
+    </div>
+    <div class="case-sec">
+      <h2>Approach</h2>
+      <div class="body"><p>I started by modelling the thing properly. Double-entry rows, one immutable table, and a rule that no process may update a settlement after it is written. Corrections become new entries with a reason attached, which is what auditors already expect from a ledger and what the old system was quietly avoiding.</p><p>Matching moved to a set-based query in Postgres with a composite index on merchant, currency and value date. The Go worker that used to fetch rows one at a time now streams batches and hands each merchant to a Temporal workflow, so a failure retries one merchant instead of the whole night.</p><p>Every run writes a reconciliation report: matched, unmatched, and the reason code for each mismatch, in the same transaction that closes the batch. Finance stopped asking engineering for a query.</p></div>
+    </div>
+    <div class="case-sec">
+      <h2>Result</h2>
+      <div class="body"><p>p95 reconciliation dropped from 11.4 seconds per merchant to 640 milliseconds, and failed settlements fell 41% in the first quarter, mostly because the reason codes exposed a rounding bug in a currency conversion path nobody had found in two years.</p><p>The month-end close moved from three days of manual matching to a report that is ready when the job finishes. Six months later the same code reconciles 4.2 million rows a night without a single manual correction.</p></div>
+    </div>
+    <div class="metrics">
+      <div><b>640ms</b><span>p95 reconciliation</span></div><div><b>&minus;41%</b><span>failed settlements</span></div><div><b>4.2M</b><span>rows reconciled daily</span></div>
+    </div>
+    <div class="pull">
+      <blockquote>&ldquo;The first engineer who could tell us why a settlement did not balance. That changed how the whole finance team works.&rdquo;</blockquote>
+      <cite>Priya Menon, Head of Finance, Ridge Pay</cite>
+    </div>
+    <p class="label" style="margin-top:40px">Stack</p>
+    <p style="margin-top:10px;color:var(--muted);font-size:.95rem;max-width:62ch">TypeScript service layer, Postgres 15 with partitioning by value date, Go for the matching worker, Temporal for orchestration, Grafana for the run dashboard.</p>
+    <div class="tags"><span class="tag">TypeScript</span><span class="tag">Postgres</span><span class="tag">Go</span><span class="tag">Temporal</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <a class="next" href="case-tessellate.html">
+      <div><p class="label">Next case</p><h2 style="margin-top:10px">Tessellate &mdash; Tessellate</h2></div>
+      <span class="btn btn--ghost">Read it <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>&copy; <span data-year>2026</span> Daniel Voss &middot; Rotterdam, NL</span>
+    <span><a href="mailto:hello@danielvoss.dev">hello@danielvoss.dev</a> &middot; <a href="cv.pdf">CV (PDF)</a> &middot; <a href="#">GitHub</a></span>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

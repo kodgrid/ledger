@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor — Harbor Logistics case study</title>
+<meta name="description" content="An event pipeline for 2.1M shipment events a day, built to survive its own failures.">
+<meta property="og:title" content="Harbor — Harbor Logistics case study">
+<meta property="og:description" content="An event pipeline for 2.1M shipment events a day, built to survive its own failures.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="index.html"><b>Daniel Voss</b><span>Product engineer</span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary"><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="tools">
+      <button class="toggle" data-theme-toggle aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+      <button class="menu" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-head">
+  <div class="wrap">
+    <p class="label">Harbor Logistics &middot; 2023</p>
+    <h1 style="margin-top:16px">Harbor</h1>
+    <p class="lead">A tracking pipeline that dropped events under load and could not say which ones. I rebuilt the ingest path and made loss visible before it became a support ticket.</p>
+    <div class="meta">
+      <div><span>Client</span><b>Harbor Logistics</b></div>
+      <div><span>Role</span><b>Backend engineer</b></div>
+      <div><span>Year</span><b>2023</b></div>
+      <div><span>Stack</span><b>Go, Kafka</b></div>
+    </div>
+  </div>
+</section>
+<section class="case-body">
+  <div class="wrap">
+    <div class="case-sec">
+      <h2>Challenge</h2>
+      <div class="body"><p>Harbor tracked shipments for 340 freight forwarders. Every scan from every warehouse arrived as an event, and the pipeline that carried them was a queue, a consumer and a hope. When a carrier sent a burst, the consumer fell behind, the queue dropped the oldest events, and the first anyone knew was a customer asking where their container was.</p><p>The pipeline had no dead letter path, no per-carrier metrics, and no way to replay a day.</p></div>
+    </div>
+    <div class="case-sec">
+      <h2>Approach</h2>
+      <div class="body"><p>I replaced the single consumer with Kafka partitioned by shipment ID, which keeps events for one shipment in order and lets consumers scale horizontally. Ingest writes to ClickHouse in batches with an idempotency key, so a replay is safe and a duplicate is a no-op.</p><p>Every stage emits counts by carrier and by result, and a dead letter topic takes anything that fails three times with the original payload intact. A replay tool takes a time range and a carrier and puts those events back through, which turned a two-day investigation into a fifteen-minute job.</p><p>Cost came down as a side effect: ClickHouse compresses the event table hard, so we replaced a managed search cluster with a smaller one and cut ingest spend by 28%.</p></div>
+    </div>
+    <div class="case-sec">
+      <h2>Result</h2>
+      <div class="body"><p>The pipeline has held 99.98% uptime across eighteen months and 2.1 million events a day, including two carrier bursts that would previously have dropped events silently.</p><p>Support tickets for missing scans fell by roughly two thirds. The replay tool is now used by the operations team without engineering involvement.</p></div>
+    </div>
+    <div class="metrics">
+      <div><b>2.1M</b><span>events a day</span></div><div><b>99.98%</b><span>pipeline uptime</span></div><div><b>&minus;28%</b><span>ingest cost</span></div>
+    </div>
+    <div class="pull">
+      <blockquote>&ldquo;We used to find out about lost events from customers. Now we find out from a dashboard, usually before they do.&rdquo;</blockquote>
+      <cite>Ines Duarte, Director of Operations, Harbor Logistics</cite>
+    </div>
+    <p class="label" style="margin-top:40px">Stack</p>
+    <p style="margin-top:10px;color:var(--muted);font-size:.95rem;max-width:62ch">Go services on Kubernetes, Kafka with per-shipment partitioning, ClickHouse for the event store, Prometheus and Grafana for per-carrier metrics.</p>
+    <div class="tags"><span class="tag">Go</span><span class="tag">Kafka</span><span class="tag">ClickHouse</span><span class="tag">Kubernetes</span></div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <a class="next" href="case-ridge.html">
+      <div><p class="label">Next case</p><h2 style="margin-top:10px">Ridge &mdash; Ridge Pay</h2></div>
+      <span class="btn btn--ghost">Read it <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>&copy; <span data-year>2026</span> Daniel Voss &middot; Rotterdam, NL</span>
+    <span><a href="mailto:hello@danielvoss.dev">hello@danielvoss.dev</a> &middot; <a href="cv.pdf">CV (PDF)</a> &middot; <a href="#">GitHub</a></span>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

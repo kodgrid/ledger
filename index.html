@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Voss — product engineer</title>
+<meta name="description" content="Product engineer in Rotterdam. Payments, permissions and data models, built to hold up in production.">
+<meta property="og:title" content="Daniel Voss — product engineer">
+<meta property="og:description" content="Product engineer in Rotterdam. Payments, permissions and data models, built to hold up in production.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="preload" href="assets/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="index.html"><b>Daniel Voss</b><span>Product engineer</span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary"><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    <div class="tools">
+      <button class="toggle" data-theme-toggle aria-pressed="false"><span class="dot" aria-hidden="true"></span><span data-theme-label>Dark</span></button>
+      <button class="menu" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <p class="label">Product engineer &middot; Rotterdam</p>
+        <h1 style="margin-top:18px">I build the parts<br>that have to be <em>right</em>.</h1>
+        <p class="lead" style="margin-top:24px">Payments, permissions, data models. Eight years of taking systems that work in staging and making them work on a Tuesday morning when four million rows arrive at once.</p>
+        <div class="hero__acts">
+          <a class="btn btn--solid" href="work.html">See the work <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="cv.pdf">Download CV (PDF)</a>
+        </div>
+      </div>
+      <aside class="hero__aside">
+        <div class="row"><span>Status</span><span class="status"><i aria-hidden="true"></i>Open to work</span></div>
+        <div class="row"><span>Based</span><span>Rotterdam, NL</span></div>
+        <div class="row"><span>Focus</span><span>Backend &amp; platform</span></div>
+        <div class="row"><span>Reply time</span><span>Two working days</span></div>
+      </aside>
+    </div>
+    <div class="hero__strip">
+      <div><b>8 yrs</b><span>Shipping production systems</span></div>
+      <div><b>4.2M</b><span>Rows reconciled nightly</span></div>
+      <div><b>99.98%</b><span>Pipeline uptime, 18 months</span></div>
+      <div><b>214</b><span>Components on one token set</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="label">Selected work</p>
+      <div>
+        <h2>Three systems, and what changed after them.</h2>
+        <p>Each case study covers the problem as it actually arrived, what I built, and the number that moved.</p>
+      </div>
+    </div>
+    <div class="rows">
+  <a class="work-row rv" href="case-ridge.html" data-stack="typescript postgres go temporal">
+    <span class="num">01</span>
+    <div><h3>Ridge <span class="arw" aria-hidden="true">&rarr;</span></h3><div class="tags"><span class="tag">TypeScript</span><span class="tag">Postgres</span><span class="tag">Go</span><span class="tag">Temporal</span></div></div>
+    <p class="what">Settlement reconciliation for a payments platform handling 4.2M rows a day.</p>
+    <span class="out">p95 11.4s &rarr; 640ms</span>
+  </a>
+  <a class="work-row rv" href="case-tessellate.html" data-stack="react typescript style dictionary storybook">
+    <span class="num">02</span>
+    <div><h3>Tessellate <span class="arw" aria-hidden="true">&rarr;</span></h3><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Style Dictionary</span><span class="tag">Storybook</span></div></div>
+    <p class="what">One source of design tokens for 214 components across three products.</p>
+    <span class="out">build 5m40s &rarr; 38s</span>
+  </a>
+  <a class="work-row rv" href="case-harbor.html" data-stack="go kafka clickhouse kubernetes">
+    <span class="num">03</span>
+    <div><h3>Harbor <span class="arw" aria-hidden="true">&rarr;</span></h3><div class="tags"><span class="tag">Go</span><span class="tag">Kafka</span><span class="tag">ClickHouse</span><span class="tag">Kubernetes</span></div></div>
+    <p class="what">An event pipeline for 2.1M shipment events a day, built to survive its own failures.</p>
+    <span class="out">99.98% uptime</span>
+  </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="label">How I work</p>
+      <div>
+        <h2>The method is boring on purpose.</h2>
+        <p>It survives contact with real teams, which is more than most methods can say.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="num">01</span><h3>Model the data first</h3><p>Most "performance problems" are a data model nobody wrote down. I fix the shape before I touch the query.</p></div>
+      <div class="step rv"><span class="num">02</span><h3>Ship the smallest correct thing</h3><p>One merchant, one carrier, one product behind a flag. Then the next ten, once the first is provably right.</p></div>
+      <div class="step rv"><span class="num">03</span><h3>Measure before and after</h3><p>p95, failure rate, cost per event. If I cannot name the number, I have not finished the work.</p></div>
+      <div class="step rv"><span class="num">04</span><h3>Write it down</h3><p>A decision record and a runbook. The next engineer should not have to read my mind or my Slack history.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="label">Stack</p>
+      <div>
+        <h2>What I reach for, and why.</h2>
+        <p>Tools I have run in production, not tools I have read about.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div><h3>Languages</h3><ul><li>TypeScript</li><li>Go</li><li>SQL</li><li>Python</li></ul></div>
+      <div><h3>Data</h3><ul><li>Postgres</li><li>ClickHouse</li><li>Kafka</li><li>Redis</li></ul></div>
+      <div><h3>Platform</h3><ul><li>Kubernetes</li><li>Terraform</li><li>GitHub Actions</li><li>Cloudflare</li></ul></div>
+      <div><h3>Frontend</h3><ul><li>React</li><li>Next.js</li><li>Design tokens</li><li>Accessibility</li></ul></div>
+      <div><h3>Practice</h3><ul><li>Domain modelling</li><li>Event sourcing</li><li>Observability</li><li>Incident review</li></ul></div>
+      <div><h3>Currently learning</h3><ul><li>Rust</li><li>WASM at the edge</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="label">Notes</p>
+      <div>
+        <h2>Occasional writing about systems.</h2>
+        <p>Short, specific, and mostly written after something broke.</p>
+      </div>
+    </div>
+    <div class="notes">
+      <a class="note rv" href="#"><span class="date">Nov 2025</span><h3>Reconciliation is a data model problem</h3><span class="read">6 min read</span></a>
+      <a class="note rv" href="#"><span class="date">Aug 2025</span><h3>What a dead letter queue is actually for</h3><span class="read">4 min read</span></a>
+      <a class="note rv" href="#"><span class="date">Mar 2025</span><h3>Design tokens are a contract, not a config file</h3><span class="read">8 min read</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta__in">
+    <div>
+      <p class="label">Available from February 2026</p>
+      <h2 style="margin-top:16px">Have a system that<br>needs to be <em>right</em>?</h2>
+    </div>
+    <div>
+      <p class="lead" style="margin-bottom:22px">Tell me what it does today and what it has to do next. I answer every serious enquiry within two working days.</p>
+      <a class="mail" href="mailto:hello@danielvoss.dev">hello@danielvoss.dev</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>&copy; <span data-year>2026</span> Daniel Voss &middot; Rotterdam, NL</span>
+    <span><a href="mailto:hello@danielvoss.dev">hello@danielvoss.dev</a> &middot; <a href="cv.pdf">CV (PDF)</a> &middot; <a href="#">GitHub</a></span>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

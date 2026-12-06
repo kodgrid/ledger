@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3452 >>
+stream
+0.78 0.76 0.70 RG 0.6 w 60 756 m 535 756 l S
+0.78 0.76 0.70 RG 0.6 w 60 92 m 535 92 l S
+BT
+/F2 22 Tf 1 0 0 1 60 780 Tm (Daniel Voss) Tj
+/F1 8.5 Tf 0.35 0.35 0.3 rg 1 0 0 1 60 758 Tm (PRODUCT ENGINEER  ·  ROTTERDAM, NL  ·  HELLO@DANIELVOSS.DEV  ·  DANIELVOSS.DEV) Tj 0 0 0 rg
+/F2 10 Tf 0.1 0.1 0.08 rg 1 0 0 1 60 734 Tm (PROFILE) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 718 Tm (Product engineer with eight years on systems where approximately right is wrong: payments,) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 705 Tm (permissions and the data models underneath them. Backend and platform, with enough frontend to) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 692 Tm (ship the whole thing. Available for engagements from February 2026.) Tj
+/F2 10 Tf 0.1 0.1 0.08 rg 1 0 0 1 60 669 Tm (EXPERIENCE) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 60 653 Tm (2023 - now) Tj
+/F2 10.5 Tf 0.1 0.1 0.08 rg 1 0 0 1 140 653 Tm (Independent engineer) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 470 653 Tm (Rotterdam) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 638 Tm (Backend, data and platform work for teams of 10-60. Settlement reconciliation, event pipelines,) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 625 Tm (design systems and performance reviews.) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 60 612 Tm (2021 - 2023) Tj
+/F2 10.5 Tf 0.1 0.1 0.08 rg 1 0 0 1 140 612 Tm (Lead engineer, Ridge Pay) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 470 612 Tm (Amsterdam) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 597 Tm (Rebuilt nightly settlement reconciliation: p95 11.4s to 640ms per merchant, failed settlements) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 584 Tm (down 41%, month-end close from three days of manual matching to a finished report.) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 60 571 Tm (2019 - 2021) Tj
+/F2 10.5 Tf 0.1 0.1 0.08 rg 1 0 0 1 140 571 Tm (Platform engineer, Tessellate) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 470 571 Tm (Utrecht) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 556 Tm (One token source for 214 components across three products; library build 5m40s to 38s; dark) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 543 Tm (theme shipped in nine days.) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 60 530 Tm (2017 - 2019) Tj
+/F2 10.5 Tf 0.1 0.1 0.08 rg 1 0 0 1 140 530 Tm (Backend engineer, Paybase) Tj
+/F1 8.5 Tf 0.4 0.4 0.35 rg 1 0 0 1 470 530 Tm (Eindhoven) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 515 Tm (Card authorisation and settlement services; moved the ledger from nightly batch to streaming.) Tj
+/F2 10 Tf 0.1 0.1 0.08 rg 1 0 0 1 60 492 Tm (SELECTED WORK) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 476 Tm (Ridge Pay - settlement reconciliation, 4.2M rows a night, 99.98% pipeline uptime.) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 463 Tm (Tessellate - design token pipeline and component migration across three products.) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 450 Tm (Harbor Logistics - Kafka and ClickHouse event pipeline, 2.1M events a day, ingest cost down 28%.) Tj
+/F2 10 Tf 0.1 0.1 0.08 rg 1 0 0 1 60 427 Tm (STACK) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 411 Tm (TypeScript, Go, SQL, Python. Postgres, ClickHouse, Kafka, Redis. Kubernetes, Terraform,) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 398 Tm (GitHub Actions, Cloudflare. React, Next.js, design tokens, accessibility.) Tj
+/F2 10 Tf 0.1 0.1 0.08 rg 1 0 0 1 60 375 Tm (EDUCATION) Tj
+/F1 9.5 Tf 0.15 0.15 0.12 rg 1 0 0 1 60 359 Tm (MSc Computer Science, TU Delft, 2013 - 2017.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003755 00000 n 
+0000003852 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3954
+%%EOF
